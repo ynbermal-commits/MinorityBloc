@@ -1,0 +1,160 @@
+🔍 RLE Group Portfolio — Detective Board Website Plan
+
+NOTE
+
+This is the planning document. Member photos and details will be added in a later phase.
+
+🎯 Concept Overview
+
+A portfolio website styled as a detective investigation board — cork/pinboard background, polaroid-style member photos pinned to the board, connected by red strings that radiate from each member card to shared attributes (skills, roles, projects). The overall atmosphere is moody, investigative, and visually striking.
+
+🗂️ Pages & Sections
+1. Landing / Hero
+Full-screen detective board texture (cork/fabric background)
+Group name "RLE GROUP" stamped in bold, slightly worn typewriter/stencil font
+A "case file" envelope or folder animation on load
+Tagline styled like a case description: "Case #RLE-2024 — Persons of Interest"
+CTA button styled as a red wax seal: "Open the File"
+2. The Board (Main Member Section)
+The core of the site — an interactive corkboard
+Each member = a polaroid card (photo + name on sticky tape or paper strip)
+Cards are pinned with thumbtack icons
+Red strings connect members to:
+Shared skills/tags (e.g., a "Frontend Dev" label they both link to)
+Shared projects
+Roles within the group
+Cards can be clicked/hovered to reveal a dossier panel
+3. Member Dossier (Multi-Page 3D Flip Case File)
+
+Opens when a member card is clicked — styled like a classified, tactile case binder held in your hands:
+
+• 3D Page-Flip Mechanism: Realistic paper-lifting and turning animation with spine perspective, gradient lighting sweeps, and paper shadows as you flip through each sheet.
+• Manila Index Tabs: Quick-jump file divider tabs along the top for each e-portfolio section.
+• Sheet Counter & Stamps: Typewriter sheet tracker (e.g. "SHEET 01 / 08"), "PERSON OF INTEREST" red seal on cover, and "CLASSIFIED DOSSIER" stamps on interior pages.
+• Dog-ear Corner: Tactile interactive folded corner fold inviting page turns.
+• Full E-Portfolio Details Included:
+  1. Profile & Case Overview (Polaroid photo, codename, case #, evidence tags, links)
+  2. About Me (Personal background, interests, hobbies list)
+  3. Student Goals (Personal, academic, and future aspirations)
+  4. Healthcare Philosophy (Core values, principles, care mission)
+  5. IT in Daily Life (Devices used, academic apps, personal perspectives)
+  6. Hobbies and Talents (Creative skills, analog crafting, music, outdoor activities)
+  7. Learning Journey (School activities, clinical exposures, return demos)
+  8. Professional Development (Career goals, dream specialties, skills to develop, commitment)
+  9. Closing Reflection (Where provided)
+• Multiple Flip Controls:
+  - Previous / Next navigation buttons with sheet indicator dots
+  - Interactive top Manila tabs
+  - Keyboard arrow keys (← / →) and Page Up / Page Down
+  - Clickable interactive dog-ear fold at bottom-right of the paper
+4. Case Files (Projects Section)
+Projects displayed as manila folders or classified documents
+Each folder can be "opened" to reveal project details
+Tags for tech stack, role, and status (e.g., "SOLVED ✔", "ONGOING 🔴")
+5. About the Group (Optional)
+A brief group biography styled as a case summary typewriter document
+Timeline of the group's formation or key milestones as a "evidence timeline"
+6. Contact / Footer
+"Send a Tip" contact form — styled as a letter/envelope
+Social links as evidence tags on a pinboard strip
+Footer: "This case is still open."
+🎨 Visual Design Language
+Element	Style
+Background	Cork board texture, aged linen, or dark fabric
+Font (Headers)	Typewriter / stencil (e.g., Special Elite, Courier Prime)
+Font (Body)	Clean sans-serif for readability (e.g., Inter)
+Member Cards	Polaroid photos with tape or thumbtacks
+Accent Color	Red (strings, highlights, stamps)
+Secondary Colors	Kraft yellow, aged white, dark navy/near-black
+Stamps	"CLASSIFIED", "PERSON OF INTEREST", "EVIDENCE" overlaid at angles
+Lighting	Slight vignette / dim edges to feel like a dimly lit room
+Animations	Subtle paper flutter, string tension on hover, card swing
+🕸️ Red String Connection System
+
+The red strings are the most distinctive feature. Here's the technical approach:
+
+[ Member Card A ] ──────────────── [ Skill Tag: "React" ] ──────── [ Member Card B ]
+                  \                                                 /
+                   └───────── [ Project: "RLE Portal" ] ──────────┘
+
+Implementation Options (ranked by visual quality):
+
+SVG <line> / <path> overlay — dynamically drawn between pinned elements, with slight curve (bezierCurveTo) for realism. Best for interactivity.
+Canvas overlay — faster for many strings, good for animations.
+CSS pseudo-elements — simpler but harder to angle precisely.
+
+String behavior:
+
+Drawn on page load with a "pinning" animation
+On hover of a member card, strings connected to that member glow/pulse in red
+Unrelated strings dim slightly (focus effect)
+🛠️ Tech Stack Recommendation
+Layer	Choice	Reason
+Framework	Next.js (React)	Good for structure, easy to add CMS later
+Styling	Tailwind CSS + custom CSS	Utility classes + fine-grained texture control
+Animations	Framer Motion	Smooth card flips, string animations
+String Drawing	SVG overlay	Dynamic, scalable, interactive
+Fonts	Google Fonts (Special Elite, Courier Prime, Inter)	Free, authentic look
+Hosting	Vercel	Zero-config for Next.js
+CMS (optional)	Contentful / Notion API / JSON file	Easy member data updates
+
+TIP
+
+If you prefer a simpler setup without a framework, plain HTML + Vanilla JS + CSS works great too — especially for a static site with no backend.
+
+📁 Project File Structure (Next.js)
+rle-portfolio/
+├── public/
+│   ├── textures/          # Cork, paper, fabric backgrounds
+│   ├── members/           # Member photos (to be added)
+│   └── stamps/            # Stamp overlays (SVGs)
+├── src/
+│   ├── app/
+│   │   └── page.tsx       # Main page
+│   ├── components/
+│   │   ├── Board.tsx      # The corkboard container
+│   │   ├── MemberCard.tsx # Polaroid card component
+│   │   ├── StringLayer.tsx# SVG red string overlay
+│   │   ├── Dossier.tsx    # Member detail modal
+│   │   └── CaseFile.tsx   # Project folder component
+│   ├── data/
+│   │   └── members.ts     # Member data (name, role, skills, photo, links)
+│   └── styles/
+│       └── globals.css    # Global styles & textures
+└── package.json
+📋 Member Data Schema
+
+When you're ready to add members, each will follow this structure:
+
+ts
+type Member = {
+  id: string;             // "member-01"
+  name: string;           // "Luna H."
+  codename?: string;      // "The Architect" (optional fun alias)
+  role: string;           // "Frontend Developer"
+  photo: string;          // "/members/luna.jpg"
+  skills: string[];       // ["React", "TypeScript", "UI Design"]
+  bio: string;            // Short description
+  quote?: string;         // Optional quote
+  links: {
+    github?: string;
+    linkedin?: string;
+    portfolio?: string;
+  };
+  connections: string[];  // IDs of members to draw strings to
+};
+🚀 Build Phases
+Phase	Tasks	Status
+1	Project setup, fonts, textures, layout skeleton	✔ Completed
+2	Corkboard component, polaroid cards, thumbtacks	✔ Completed (10 members placed)
+3	SVG string layer, hover interactions & focus glows	✔ Completed
+4	Multi-page 3D flip dossier with all 8 E-Portfolio sections	✔ Completed
+5	Case Files / Projects section	⏳ Ready for project data
+6	Responsive design, animations, final polish, deploy	✔ In Progress / Polished
+❓ Open Questions for You
+How many members are in the RLE Group? (affects board layout)
+Framework preference — Next.js/React, or plain HTML/CSS/JS?
+What's RLE Group about? (course project, dev team, org, band?)
+Projects to showcase? Or is this purely a member showcase?
+Any color/vibe tweaks? (e.g., darker noir feel vs. warm corkboard)
+Mobile-first? Or primarily desktop with mobile support?

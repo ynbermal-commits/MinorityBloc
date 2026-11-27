@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minority Bloc — Investigation Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════
+       HEADER
+  ═══════════════════════════ -->
+  <header id="site-header">
+    <div class="header-tape" aria-hidden="true"></div>
+    <p class="pre-title">CASE FILE #MB–2024</p>
+    <h1 class="site-title">MINORITY BLOC</h1>
+    <p class="sub-title">PERSONS&nbsp;OF&nbsp;INTEREST &nbsp;·&nbsp; ACTIVE&nbsp;INVESTIGATION</p>
+  </header>
+
+  <!-- ═══════════════════════════
+       THE BOARD
+  ═══════════════════════════ -->
+  <main id="board-wrapper">
+    <div id="board">
+
+      <!-- Cork Vignette & Ambient Shadows -->
+      <div class="vignette" aria-hidden="true"></div>
+
+      <!-- Atmospheric Monochrome City & Detective Map Background Layer -->
+      <div id="board-decor" class="board-decor" aria-hidden="true">
+        <!-- Vintage monochrome city grid blueprint / street map overlay -->
+        <div class="decor-city-map"></div>
+
+        <!-- Monochrome city surveillance photo 1 (Left / Downtown noir) -->
+        <div class="decor-photo decor-city-1">
+          <div class="decor-tape"></div>
+          <div class="decor-img decor-img-city-1"></div>
+          <span class="decor-caption">GRID SEC-04 // DOWNTOWN</span>
+        </div>
+
+        <!-- Monochrome city surveillance photo 2 (Center / Metropolitan skyline) -->
+        <div class="decor-photo decor-city-2">
+          <div class="decor-tape"></div>
+          <div class="decor-img decor-img-city-2"></div>
+          <span class="decor-caption">METRO HARBOR // CAM 09</span>
+        </div>
+
+        <!-- Monochrome architectural photo 3 (Upper Right / Precinct district) -->
+        <div class="decor-photo decor-city-3">
+          <div class="decor-tape"></div>
+          <div class="decor-img decor-img-city-3"></div>
+          <span class="decor-caption">ZONE B-12 // ARCHIVE</span>
+        </div>
+
+        <!-- Pinned Evidence Memo / Case Log (Right side) -->
+        <div class="decor-memo">
+          <div class="decor-thumbtack"></div>
+          <span class="memo-stamp">SURVEILLANCE LOG</span>
+          <p class="memo-title">INVESTIGATION #MB-24</p>
+          <p class="memo-text">SUBJECTS: 10 PERSONS OF INTEREST<br>STATUS: ACTIVE INQUIRY<br>LOCATION: CSPC SECTOR<br>CORRELATIONS: VERIFIED</p>
+        </div>
+
+        <!-- Pinned Manila Evidence Envelope (Lower-right filler) -->
+        <div class="decor-folder">
+          <div class="decor-clip"></div>
+          <span class="folder-tab-label">EVIDENCE DOSSIER</span>
+          <div class="folder-seal">CONFIDENTIAL</div>
+          <p class="folder-title">CASE #MB-2024<br>PRIMARY SUSPECTS</p>
+        </div>
+      </div>
+
+      <!-- SVG red string layer -->
+      <svg id="string-layer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="string-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="1" dy="2" stdDeviation="1.5"
+              flood-color="rgba(0,0,0,0.6)" flood-opacity="1"/>
+          </filter>
+          <filter id="string-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4"
+              flood-color="rgba(255,30,30,0.9)" flood-opacity="1"/>
+          </filter>
+        </defs>
+      </svg>
+
+      <!-- Cards injected by JS -->
+      <div id="cards-container"></div>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════
+       MODAL — Member dossier
+  ═══════════════════════════ -->
+  <div id="modal-overlay" class="hidden"
+       role="dialog" aria-modal="true" aria-labelledby="modal-name">
+
+    <div id="modal-container">
+
+      <button id="modal-close" aria-label="Close">✕</button>
+
+      <!-- LEFT: Polaroid photo + folder -->
+      <div id="modal-left">
+        <div id="modal-photo-frame">
+          <div class="photo-tape" aria-hidden="true"></div>
+
+          <!-- Photo area -->
+          <div id="modal-photo-wrapper">
+            <img id="modal-main-photo" src="" alt="" loading="lazy">
+            <div id="modal-placeholder" aria-hidden="true"></div>
+          </div>
+
+          <!-- Folder -->
+          <div id="folder-section">
+            <button id="folder-tab" aria-expanded="false" aria-controls="photo-gallery">
+              <span class="f-icon" aria-hidden="true">📁</span>
+              <span class="f-label">More Photos</span>
+              <span class="f-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="photo-gallery" class="hidden"
+                 role="region" aria-label="Additional photos">
+              <div id="gallery-grid"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Dossier book / binder container -->
+      <div id="modal-right">
+
+        <!-- Manila dossier tabs bar -->
+        <div id="dossier-tabs" class="dossier-tabs" role="tablist" aria-label="Dossier Sections">
+          <!-- Dynamically generated tab buttons -->
+        </div>
+
+        <!-- 3D Book / Paper Stage -->
+        <div id="dossier-book-stage" class="dossier-book-stage">
+          
+          <!-- Stack depth paper layers behind the active sheet -->
+          <div class="paper-stack-layer layer-3" aria-hidden="true"></div>
+          <div class="paper-stack-layer layer-2" aria-hidden="true"></div>
+          <div class="paper-stack-layer layer-1" aria-hidden="true"></div>
+
+          <!-- Active Dossier Paper Sheet -->
+          <article id="dossier-paper" class="dossier-paper" tabindex="0" aria-label="Dossier Document Page">
+            
+            <!-- Brass binder clip / staple decoration -->
+            <div class="paper-clip" aria-hidden="true"></div>
+            <!-- Dog-ear corner fold -->
+            <div class="paper-dogear" aria-hidden="true" title="Click to flip page"></div>
+
+            <!-- Paper header (Stamps, sheet number) -->
+            <div class="paper-header">
+              <span class="stamp" id="modal-stamp">PERSON OF INTEREST</span>
+              <span class="sheet-counter" id="modal-sheet-counter">SHEET 01 / 08</span>
+            </div>
+
+            <p class="case-num" id="modal-case-num"></p>
+            <h2 id="modal-title"></h2>
+            <p class="role-line" id="modal-role"></p>
+            <hr class="dossier-rule">
+
+            <!-- Dynamic content container -->
+            <div id="modal-body-container">
+              <p class="dossier-bio" id="modal-bio"></p>
+              
+              <div id="modal-list-block" class="evidence-block hidden">
+                <p class="block-label" id="modal-list-label">EVIDENCE &amp; DETAILS</p>
+                <ul id="modal-list" class="evidence-list"></ul>
+              </div>
+
+              <div id="skills-block" class="evidence-block hidden">
+                <p class="block-label">EVIDENCE TAGS</p>
+                <div id="modal-skills"></div>
+              </div>
+
+              <div id="links-block" class="evidence-block hidden">
+                <p class="block-label">CONTACT &amp; DOSSIER LINKS</p>
+                <div id="modal-links"></div>
+              </div>
+            </div>
+
+            <!-- Page shadow / reflection overlay for 3D flip animation -->
+            <div class="page-flip-overlay" aria-hidden="true"></div>
+          </article>
+
+        </div>
+
+        <!-- Dossier Navigation Footer -->
+        <nav id="page-nav" class="page-nav" aria-label="Dossier Sheet Navigation">
+          <button id="btn-prev-page" class="page-nav-btn" aria-label="Previous sheet">
+            <span class="nav-arrow">◄</span> PREV SHEET
+          </button>
+          
+          <div class="nav-indicator">
+            <span id="nav-page-text">SHEET 1 OF 8</span>
+            <div class="nav-dots" id="nav-dots" aria-hidden="true"></div>
+          </div>
+
+          <button id="btn-next-page" class="page-nav-btn" aria-label="Next sheet">
+            NEXT SHEET <span class="nav-arrow">►</span>
+          </button>
+        </nav>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
