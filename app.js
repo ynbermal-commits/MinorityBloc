@@ -301,11 +301,11 @@ function buildDossierTabs() {
 
   const totalPages = getTotalPages();
 
-  // Tab 0: Profile
+  // Tab 0: Home / Profile
   const coverTab = document.createElement('button');
   coverTab.className = 'dossier-tab-btn active';
   coverTab.setAttribute('role', 'tab');
-  coverTab.textContent = '1. Profile';
+  coverTab.textContent = '1. Home';
   coverTab.addEventListener('click', () => flipToPage(0));
   tabsContainer.appendChild(coverTab);
 
@@ -409,7 +409,7 @@ function renderCurrentPage() {
     const page = currentMember.pages[currentPageIndex - 1];
     stampEl.textContent = 'CLASSIFIED DOSSIER';
     stampEl.style.color = '#8b2222';
-    caseNumEl.textContent = `${currentMember.caseNum} · SECTION ${currentPageIndex}`;
+    caseNumEl.textContent = `${currentMember.caseNum} · SECTION ${currentPageIndex + 1}`;
     titleEl.textContent = page.title;
     roleEl.textContent = `${currentMember.name} — ${currentMember.role}`;
     bioEl.textContent = page.body;

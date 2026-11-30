@@ -889,6 +889,22 @@ body {
   background-size: 100% 28px;
   background-attachment: local;
   outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 90, 43, 0.4) transparent;
+}
+
+.dossier-paper::-webkit-scrollbar {
+  width: 5px;
+}
+.dossier-paper::-webkit-scrollbar-track {
+  background: rgba(160, 117, 53, 0.08);
+}
+.dossier-paper::-webkit-scrollbar-thumb {
+  background: rgba(139, 90, 43, 0.4);
+  border-radius: 4px;
+}
+.dossier-paper::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 90, 43, 0.7);
 }
 
 /* Brass Binder Clip */
