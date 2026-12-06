@@ -126,7 +126,7 @@ const MEMBERS = [
       {
         label: "Reflection",
         title: "Reflection",
-        body: "",
+        body: "Taking Living in the IT Era made me realize how deeply technology shapes how we study, connect, and solve everyday problems. It isn\u0027t just about knowing how to use apps or devices, it\u0027s about understanding the impact of our digital habits, protecting our privacy, and using tech wisely rather than relying on it blindly. At the end of the day, technology is a powerful tool, but human judgment, discipline, and empathy are still what give it meaning.",
         list: null,
       },
     ],
