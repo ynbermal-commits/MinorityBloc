@@ -1514,6 +1514,7 @@ body {
   margin-bottom: 18px;
   white-space: pre-line;
   letter-spacing: 0.015em;
+  text-align: justify;
 }
 
 /* ── Evidence Bullet List ── */
@@ -2062,6 +2063,7 @@ body {
   font-size: 0.9rem;
   line-height: 1.72;
   color: #2e1c0c;
+  text-align: justify;
 }
 
 /* Healthcare Philosophy Collective Statement */
@@ -2100,6 +2102,7 @@ body {
   color: #2c1a0a;
   font-style: normal;
   margin: 0;
+  text-align: justify;
 }
 
 /* Contact Card */
