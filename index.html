@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Minority Bloc — Investigation Board</title>
+  <link rel="icon" type="image/jpeg" href="GroupLogo.jpg">
+  <link rel="apple-touch-icon" href="GroupLogo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -12,13 +14,88 @@
 <body>
 
   <!-- ═══════════════════════════
+       OPENING COVER FOLDER
+  ═══════════════════════════ -->
+  <section id="intro-screen" aria-label="Case File Cover">
+    <div class="intro-desk-grain" aria-hidden="true"></div>
+    <div class="intro-vignette" aria-hidden="true"></div>
+
+    <div class="folder-stage">
+      <!-- Folder inside / back flap revealed as cover swings open -->
+      <div class="folder-back" aria-hidden="true">
+        <div class="folder-back-tab">MINORITY BLOC · ARCHIVE</div>
+        <div class="folder-inner-paper">
+          <p class="inner-paper-stamp">OPENING INVESTIGATION BOARD...</p>
+        </div>
+      </div>
+
+      <!-- Front Cover of the Manila Folder -->
+      <div id="cover-folder" class="cover-folder">
+        <div class="cover-folder-tab">CASE FILE #MB–2024 // GROUP 04</div>
+
+        <div class="folder-spine" aria-hidden="true">
+          <div class="spine-crease"></div>
+          <div class="brass-fastener top"></div>
+          <div class="brass-fastener bottom"></div>
+        </div>
+
+        <div class="cover-stamp" aria-hidden="true">
+          CLASSIFIED<br><span>RLE PORTFOLIO</span>
+        </div>
+
+        <div class="cover-content">
+          <div class="cover-header-row">
+            <div class="cover-logo-badge">
+              <img src="GroupLogo.jpg" alt="Group 4 Logo" class="cover-group-logo">
+            </div>
+            <div class="cover-title-block">
+              <p class="cover-kicker">BSN 2ND YEAR · CSPC · RLE ARCHIVE</p>
+              <h1 class="cover-title">MINORITY BLOC</h1>
+              <p class="cover-subtitle">GROUP 04 &nbsp;·&nbsp; CASE DOSSIER &amp; E-PORTFOLIO</p>
+            </div>
+          </div>
+
+          <div class="cover-photo-frame">
+            <div class="cover-tape cover-tape-left" aria-hidden="true"></div>
+            <div class="cover-tape cover-tape-right" aria-hidden="true"></div>
+            <div class="cover-photo-wrap">
+              <img src="GroupPhoto.jpg" alt="Minority Bloc Group 4 Photo" class="cover-group-photo">
+            </div>
+            <p class="cover-photo-caption">EXHIBIT A: GROUP 04 — 10 PERSONS OF INTEREST</p>
+          </div>
+
+          <div class="cover-action-row">
+            <button id="enter-folder-btn" class="enter-folder-btn" type="button">
+              <span class="btn-clasp-dot" aria-hidden="true"></span>
+              <span class="btn-label">OPEN CASE FOLDER</span>
+              <span class="btn-arrow" aria-hidden="true">▸</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════
        HEADER
   ═══════════════════════════ -->
   <header id="site-header">
     <div class="header-tape" aria-hidden="true"></div>
-    <p class="pre-title">CASE FILE #MB–2024</p>
-    <h1 class="site-title">MINORITY BLOC</h1>
-    <p class="sub-title">PERSONS&nbsp;OF&nbsp;INTEREST &nbsp;·&nbsp; ACTIVE&nbsp;INVESTIGATION</p>
+
+    <button id="header-brand-btn" class="header-brand" type="button" aria-label="Return to Investigation Board">
+      <img src="GroupLogo.jpg" alt="Group 4 Logo" class="header-logo">
+      <div class="header-brand-text">
+        <span class="pre-title">CASE FILE #MB–2024 · GROUP 04</span>
+        <h1 class="site-title">MINORITY BLOC</h1>
+      </div>
+    </button>
+
+    <nav id="header-nav" class="header-nav" aria-label="Primary Navigation">
+      <button class="header-nav-btn active" type="button" data-view="board">Investigation Board</button>
+      <button class="header-nav-btn" type="button" data-view="about">About Us</button>
+      <button class="header-nav-btn" type="button" data-view="philosophy">Healthcare Philosophy</button>
+      <button class="header-nav-btn" type="button" data-view="contact">Contact</button>
+    </nav>
   </header>
 
   <!-- ═══════════════════════════
@@ -90,8 +167,116 @@
       <!-- Cards injected by JS -->
       <div id="cards-container"></div>
 
+      <!-- Header Tab Views Overlay (About Us, Healthcare Philosophy, Contact) -->
+      <section id="section-overlay" class="section-overlay hidden" aria-live="polite">
+        <div class="section-dossier">
+          <button id="section-close-btn" class="section-close-btn" type="button" aria-label="Back to Investigation Board">
+            ✕ Back to Board
+          </button>
+
+          <!-- VIEW: ABOUT US -->
+          <div id="view-about" class="section-view hidden">
+            <div class="section-header-bar">
+              <span class="stamp">CASE BRIEFING</span>
+              <span class="section-tag">GROUP 04 // MINORITY BLOC</span>
+            </div>
+            <h2 class="section-heading">ABOUT US</h2>
+            <p class="section-subhead">MINORITY BLOC · BSN 2ND YEAR · CAMARINES SUR POLYTECHNIC COLLEGES</p>
+            <hr class="dossier-rule">
+
+            <div class="about-layout">
+              <div class="about-photo-card">
+                <div class="cover-tape cover-tape-left" aria-hidden="true"></div>
+                <div class="cover-tape cover-tape-right" aria-hidden="true"></div>
+                <img src="GroupPhoto.jpg" alt="Group 4 — Minority Bloc" class="about-group-photo">
+                <p class="about-photo-caption">GROUP 04 — MINORITY BLOC</p>
+              </div>
+              <div class="about-copy">
+                <p>Something is happening behind the hospital doors… and we have a few suspects to introduce.</p>
+                <p>They call us Group 4. A team of aspiring nurses with different personalities, questionable sleep schedules, and one common mission: to survive every duty while learning everything we can along the way.</p>
+                <p>But what exactly have we been up to?</p>
+                <p>Well, that’s where the investigation begins. Beyond our hospital encounters and clinical duties, there’s more to uncover about each member of this team. From our hobbies, hidden talents, and everyday routines to our digital adventures, academic experiences, and personal growth, every detail holds a clue to who we really are.</p>
+                <p>Every photograph is a piece of evidence, every experience tells a story, and every milestone brings us closer to solving the mystery behind Group 4.</p>
+                <p>So, take a closer look, follow the clues, and get to know the people behind the case…</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW: HEALTHCARE PHILOSOPHY -->
+          <div id="view-philosophy" class="section-view hidden">
+            <div class="section-header-bar">
+              <span class="stamp">GROUP CREED</span>
+              <span class="section-tag">MINORITY BLOC // SHARED PRINCIPLE</span>
+            </div>
+            <h2 class="section-heading">HEALTHCARE PHILOSOPHY</h2>
+            <p class="section-subhead">MINORITY BLOC · GROUP 04 · NURSING CARE &amp; PRINCIPLES</p>
+            <hr class="dossier-rule">
+
+            <div class="philosophy-statement-card">
+              <div class="philosophy-seal">
+                <img src="GroupLogo.jpg" alt="Group 4 Emblem">
+              </div>
+              <blockquote class="philosophy-quote">
+                We believe that being a nurse means having a heart that cares and a mind that knows better. We want to be someone who sees beyond a patient's illness, listens without judgment, and gives care with genuine intention. We may not always have the answers, but we want to have the courage to speak up, the wisdom to make difficult decisions, and the humility to keep learning. We want to leave a mark not by being everyone's favorite nurse, but by knowing that we gave the care, honesty, and respect every patient deserved.
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- VIEW: CONTACT -->
+          <div id="view-contact" class="section-view hidden">
+            <div class="section-header-bar">
+              <span class="stamp">DISPATCH CHANNEL</span>
+              <span class="section-tag">OFFICIAL GROUP CONTACT</span>
+            </div>
+            <h2 class="section-heading">CONTACT</h2>
+            <p class="section-subhead">MINORITY BLOC · GROUP 04 · BSN 2ND YEAR</p>
+            <hr class="dossier-rule">
+
+            <div class="contact-card">
+              <div class="contact-seal">
+                <img src="GroupLogo.jpg" alt="Group 4 Logo">
+              </div>
+              <div class="contact-details">
+                <div class="contact-row">
+                  <span class="contact-label">CONTACT NUMBER</span>
+                  <a href="tel:0999870000" class="contact-value">0999 870 000</a>
+                </div>
+                <div class="contact-row">
+                  <span class="contact-label">EMAIL ADDRESS</span>
+                  <a href="mailto:minoritybloc@gmail.com" class="contact-value">minoritybloc@gmail.com</a>
+                </div>
+                <p class="contact-note">For inquiries, academic collaboration, or verification regarding Case File #MB–2024, reach out directly through the channels above.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
     </div>
   </main>
+
+  <!-- ═══════════════════════════
+       FOOTER
+  ═══════════════════════════ -->
+  <footer id="site-footer">
+    <div class="footer-left">
+      <span class="footer-brand">MINORITY BLOC · GROUP 04</span>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <button type="button" class="footer-link-btn" data-footer-view="about">About Us</button>
+      <button type="button" class="footer-link-btn" data-footer-view="philosophy">Healthcare Philosophy</button>
+    </div>
+
+    <div class="footer-contact">
+      <span>Contact Number: <a href="tel:0999870000">0999 870 000</a></span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>Email: <a href="mailto:minoritybloc@gmail.com">minoritybloc@gmail.com</a></span>
+    </div>
+
+    <div class="footer-right">
+      <span>CASE FILE #MB–2024 · CSPC BSN</span>
+    </div>
+  </footer>
 
   <!-- ═══════════════════════════
        MODAL — Member dossier
@@ -183,6 +368,46 @@
                 <p class="block-label">CONTACT &amp; DOSSIER LINKS</p>
                 <div id="modal-links"></div>
               </div>
+
+              <!-- Tab Photo Evidence Attachment (Daily Communication, Prof Dev, Hobbies & Talents) -->
+              <div id="modal-evidence-block" class="evidence-block hidden">
+                <p class="block-label" id="modal-evidence-label">EVIDENCE EXHIBIT // VISUAL ATTACHMENT</p>
+                <button id="evidence-photo-trigger" class="evidence-photo-card" type="button" aria-label="Enlarge evidence photo">
+                  <span class="ev-tape ev-tape-l" aria-hidden="true"></span>
+                  <span class="ev-tape ev-tape-r" aria-hidden="true"></span>
+                  <img id="modal-evidence-img" src="" alt="Evidence attachment" loading="lazy">
+                  <span class="ev-caption">🔍 CLICK TO ENLARGE EXHIBIT</span>
+                </button>
+              </div>
+
+              <!-- Cassette Video Attachment (Hobbies & Talents) -->
+              <div id="modal-cassette-block" class="evidence-block hidden">
+                <p class="block-label">VIDEO EVIDENCE // VHS CASSETTE REEL</p>
+                <button id="cassette-trigger-btn" class="cassette-card" type="button" aria-label="Insert and play video cassette on TV">
+                  <div class="cassette-shell">
+                    <span class="cass-screw tl" aria-hidden="true"></span>
+                    <span class="cass-screw tr" aria-hidden="true"></span>
+                    <span class="cass-screw bl" aria-hidden="true"></span>
+                    <span class="cass-screw br" aria-hidden="true"></span>
+                    <div class="cass-label">
+                      <span class="cass-tag" id="cassette-case-tag">CASE #RLE-001 // VHS-C</span>
+                      <span class="cass-title" id="cassette-label-name">TALENT RECORDING</span>
+                    </div>
+                    <div class="cass-window" aria-hidden="true">
+                      <span class="cass-reel left"></span>
+                      <span class="cass-tape-strip"></span>
+                      <span class="cass-reel right"></span>
+                    </div>
+                    <div class="cass-bottom-ridge" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="cassette-cta">
+                    <span class="cassette-play-pill">▶ INSERT &amp; PLAY ON TV</span>
+                    <span class="cassette-hint">Click cassette to load into VCR deck</span>
+                  </div>
+                </button>
+              </div>
             </div>
 
             <!-- Page shadow / reflection overlay for 3D flip animation -->
@@ -207,6 +432,114 @@
           </button>
         </nav>
 
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════
+       EVIDENCE PHOTO LIGHTBOX
+  ═══════════════════════════ -->
+  <div id="evidence-lightbox" class="evidence-lightbox hidden" role="dialog" aria-modal="true" aria-label="Enlarged Evidence Photo">
+    <button id="lightbox-close-btn" class="lightbox-close-btn" type="button" aria-label="Close enlarged photo">✕</button>
+    <div class="lightbox-frame">
+      <img id="lightbox-img" src="" alt="Enlarged evidence exhibit">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════
+       RETRO CRT TV & CASSETTE PLAYER MODAL
+  ═══════════════════════════ -->
+  <div id="tv-overlay" class="tv-overlay hidden" role="dialog" aria-modal="true" aria-label="Cassette Video Player">
+    <div class="tv-studio">
+      <button id="tv-close-btn" class="tv-close-btn" type="button" aria-label="Eject cassette and close TV">✕ EJECT</button>
+
+      <!-- Vintage Wood-Grain CRT Television -->
+      <div class="crt-tv">
+        <div class="crt-screen-bezel">
+          <div id="crt-screen" class="crt-screen">
+            <!-- Standby Static & CRT Flash -->
+            <div class="crt-static" aria-hidden="true">
+              <div class="crt-static-noise"></div>
+              <div class="crt-osd">
+                <span class="crt-ch">AV-1 // VCR</span>
+                <span id="crt-status-msg" class="crt-status-msg">INSERTING CASSETTE...</span>
+              </div>
+            </div>
+            <div class="crt-power-beam" aria-hidden="true"></div>
+            <video id="tv-video" class="tv-video" controls playsinline preload="metadata"></video>
+            <div id="tv-error-msg" class="tv-error-msg hidden">
+              <p>Unable to play this video format directly in this browser.</p>
+              <a id="tv-download-link" href="" target="_blank" rel="noopener">Open / Download Video File ▸</a>
+            </div>
+            <div class="crt-scanlines" aria-hidden="true"></div>
+            <div class="crt-glass-glare" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- TV Side Control Panel -->
+        <div class="crt-controls-panel" aria-hidden="true">
+          <div class="tv-brand">MB-TV<br><span>CH-03</span></div>
+          <div class="tv-dial"><span></span></div>
+          <div class="tv-dial"><span></span></div>
+          <div class="tv-speaker-grille">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="tv-led-group">
+            <span class="tv-led"></span>
+            <small>POWER</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- VCR / Cassette Player Deck + Animated Cassette -->
+      <div class="vcr-assembly">
+        <div class="vcr-deck">
+          <div class="vcr-left-badge">MINORITY BLOC<br><span>HI-FI VCR DECK</span></div>
+
+          <!-- Tape Slot with Hinged Flap -->
+          <div class="vcr-slot-bay">
+            <div class="vcr-slot-cavity">
+              <div class="vcr-slot-door"><span>VHS · INSERT TAPE</span></div>
+            </div>
+          </div>
+
+          <!-- VFD Digital Counter + Deck Buttons -->
+          <div class="vcr-right-controls">
+            <div class="vcr-vfd">
+              <span id="vcr-vfd-state" class="vcr-vfd-state">LOAD</span>
+              <span id="vcr-vfd-timer" class="vcr-vfd-timer">00:00</span>
+            </div>
+            <div class="vcr-buttons">
+              <button id="vcr-play-btn" class="vcr-btn" type="button" title="Play">▶</button>
+              <button id="vcr-pause-btn" class="vcr-btn" type="button" title="Pause">❚❚</button>
+              <button id="vcr-eject-btn" class="vcr-btn vcr-btn-eject" type="button" title="Eject & Close">⏏</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Cassette Tape being inserted into the VCR Slot -->
+        <div id="animated-cassette" class="animated-cassette" aria-hidden="true">
+          <div class="cassette-shell">
+            <span class="cass-screw tl"></span>
+            <span class="cass-screw tr"></span>
+            <span class="cass-screw bl"></span>
+            <span class="cass-screw br"></span>
+            <div class="cass-label">
+              <span class="cass-tag" id="anim-cassette-tag">CASE #RLE-001</span>
+              <span class="cass-title" id="anim-cassette-title">TALENT TAPE</span>
+            </div>
+            <div class="cass-window">
+              <span class="cass-reel left spinning"></span>
+              <span class="cass-tape-strip"></span>
+              <span class="cass-reel right spinning"></span>
+            </div>
+            <div class="cass-bottom-ridge">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>

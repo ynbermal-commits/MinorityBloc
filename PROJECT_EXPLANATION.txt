@@ -1,0 +1,193 @@
+================================================================================
+          RLE GROUP E-PORTFOLIO WEBSITE — COMPLETE EXPLANATION GUIDE
+        (A Simple, Plain-English Guide for Non-Programmers and Presenters)
+================================================================================
+
+This guide explains how this website works, how it is built, and what makes it 
+special. You do NOT need any programming background to understand or present 
+this. Everything is explained using everyday comparisons and clear ideas.
+
+--------------------------------------------------------------------------------
+1. THE BIG IDEA: WHAT IS THIS WEBSITE?
+--------------------------------------------------------------------------------
+Most student portfolios look like a typical, boring webpage—just long blocks 
+of text and pictures stacked on top of each other that you scroll down endlessly.
+
+For our nursing group (Related Learning Experience / RLE at Camarines Sur 
+Polytechnic Colleges), we wanted something creative, memorable, and interactive:
+
+   THE DETECTIVE INVESTIGATION BOARD (CORKBOARD & CASE DOSSIER)
+   
+Instead of a normal webpage, visitors step into a detective's office:
+• The screen looks like an authentic detective corkboard on a wooden wall.
+• Each of the 10 group members is pinned to the corkboard as a "Person of 
+  Interest" using a classic Polaroid photo with a red pushpin.
+• Red investigation strings (like red yarn in detective movies) connect the 
+  members across the board to represent team connections and collaboration.
+• Clicking any member's photo opens their classified "Case File" (an authentic 
+  vintage Manila folder) complete with brass clips, red confidential stamps, 
+  and paper sheets that flip like a real book.
+
+--------------------------------------------------------------------------------
+2. HOW THE WEBSITE IS ORGANIZED: THE 4 MAIN BUILDING BLOCKS
+--------------------------------------------------------------------------------
+The website is made up of 4 key files working together, like a team putting on 
+a stage play:
+
+  ┌────────────────────┬───────────────────────────────────────────────────────┐
+  │ FILE NAME          │ WHAT IT DOES (EVERYDAY COMPARISON)                    │
+  ├────────────────────┼───────────────────────────────────────────────────────┤
+  │ 1. index.html      │ The SKELETON or ARCHITECTURE                          │
+  │                    │ Sets up the empty room, corkboard frame, pushpin      │
+  │                    │ spots, and popup window structures.                   │
+  │                    │                                                       │
+  │ 2. style.css       │ The ARTIST & DECORATOR                                │
+  │                    │ Paints the colors, textures, realistic shadows, aged  │
+  │                    │ paper look, typewriter fonts, and 3D page flip effect.│
+  │                    │                                                       │
+  │ 3. data.js         │ The FILING CABINET & RECORD VAULT                     │
+  │                    │ Holds every single word written by all 10 members,    │
+  │                    │ their social links, and picture lists.               │
+  │                    │                                                       │
+  │ 4. app.js          │ The BRAIN & PUPPETEER                                 │
+  │                    │ Listens to clicks, draws the red strings, opens files,│
+  │                    │ and turns the pages when you press a button.         │
+  └────────────────────┴───────────────────────────────────────────────────────┘
+
+Here is a closer look at each one:
+
+■ 1. index.html — The Skeleton
+   Think of this as the blueprints of a house before painting or furnishing.
+   It creates the major parts of the page:
+   - The top header ("MINORITY BLOC · CASE FILE #MB-2024").
+   - The large corkboard canvas where all the member photos hang.
+   - The hidden popup folder ("Dossier Modal") that will appear when you click 
+     someone's photo.
+   - The navigation tabs and next/previous page buttons.
+
+■ 2. style.css — The Looks and Visual Magic
+   This file is responsible for making everything look authentic and tactile:
+   - Cork Texture & Vignette: Adds a warm, dark, detective-room atmosphere with 
+     shadows around the edges.
+   - Polaroid Frames: Gives every picture a realistic white paper border with 
+     drop shadows, a subtle tilt (angle), and a glossy 3D red pushpin.
+   - Manila Case File: Makes the popup look like a real Manila folder with aged, 
+     yellowed notebook paper, typewriter font (Courier Prime), and a golden brass clip.
+   - 3D Page Turn Animation: When you switch pages, it doesn't just cut instantly; 
+     the paper swings in 3D like you're physically flipping pages in a notebook.
+   - Screen Lock: Keeps the background steady so the board doesn't wobble or 
+     scroll awkwardly.
+
+■ 3. data.js — The Group's Words & Evidence
+   This is the information vault. It stores the exact details for each student:
+   - Full Name, Age, Course, and Case Number (e.g., CASE #RLE-001).
+   - Skills & Evidence Tags (e.g., Clinical Skills, Arts, Band, Photography).
+   - Social Media Links (clickable Facebook and Instagram badges).
+   - Word-for-Word Text: Nothing has been summarized or cut. Every single 
+     reflection, clinical experience, personal motto, and goal from the student's 
+     original submission is preserved exactly as written.
+   - Photo Lists: References to all their profile and extra gallery photos.
+
+■ 4. app.js — The Interactive Brain
+   This is the computer program that makes the website responsive to the user:
+   - Pins the Photos: Automatically takes the data for all 10 students and pins 
+     their Polaroid photos at specific positions on the board.
+   - Draws the Red Strings: Uses a digital canvas to draw red yarn lines connecting 
+     the pushpins together, mimicking an FBI/detective conspiracy board.
+   - Opens the Dossier: When you click any member, it grabs their file, fills in 
+     their text and photos, and smoothly opens the Manila folder.
+   - Flips Pages: Lets you click tabs (e.g., "1. Home", "2. About Me", etc.) or 
+     click the "Next" / "Previous" arrows (or the dog-eared corner fold) to flip 
+     through their story.
+   - Photo Evidence Switcher: Lets you open the "More Photos" gallery and click 
+     any photo to enlarge it on the main Polaroid frame.
+
+--------------------------------------------------------------------------------
+3. STEP-BY-STEP: WHAT HAPPENS WHEN SOMEONE VISITS THE WEBSITE?
+--------------------------------------------------------------------------------
+Here is the step-by-step experience of a user:
+
+STEP 1: The First Impression (The Corkboard)
+• The visitor sees the header "MINORITY BLOC" and 10 Polaroid photos pinned across 
+  an authentic corkboard.
+• Red string connects the members in a web of collaboration.
+• Monochromatic background photos, surveillance sketches, and taped field memos 
+  decorate the board to complete the detective theme.
+
+STEP 2: Inspecting a Member (Clicking a Polaroid)
+• When the visitor clicks on any member (for example, Jasmine Aeon Alfelor or 
+  Mark Jonas Bañaga), the corkboard dims and a vintage Manila file folder pops up.
+• The folder has a red rubber stamp ("PERSON OF INTEREST" or "CLASSIFIED DOSSIER"), 
+  a golden binder clip, and the member's photo pinned on the left side.
+
+STEP 3: Reading the Case File (Flipping Pages)
+• Across the top of the folder are numbered manila tabs matching the official 
+  curriculum sections:
+    1. Home (Photo, personal introduction, and motto)
+    2. About Me (Background, interests, and hobbies)
+    3. Student Goals (Short-term, long-term, and aspirations)
+    4. Healthcare Philosophy (Core values and definition of good care)
+    5. IT in Daily Life (Gadgets, apps, and technology in nursing)
+    6. Hobbies & Talents (Creative skills beyond school)
+    7. Learning Journey (Classroom & clinical experiences)
+    8. Professional Development (Future nursing plans and dreams)
+    9. Closing Reflection (Final thoughts, where applicable)
+
+• The visitor can flip through sheets one by one with the "Next Sheet" button, 
+  click on any tab to jump directly, or click the bottom page-dots.
+• As the page turns, a realistic 3D paper-flip animation plays with light and shadow.
+
+STEP 4: Exploring More Photos (Evidence Envelope)
+• Under the member's photo is a "More Photos" tab.
+• Clicking it opens an evidence grid of all their documented pictures (nursing 
+  duties, campus life, hobbies).
+• Clicking any thumbnail photo instantly replaces the main photo so you can see 
+  it up close.
+
+STEP 5: Social Channels (Communication Badges)
+• On Sheet 1 (Home/Profile), there are typewriter-style badges for Facebook and 
+  Instagram that open their actual profiles in a new tab.
+
+--------------------------------------------------------------------------------
+4. KEY TECHNICAL PROBLEMS WE SOLVED (GREAT FOR PRESENTATIONS!)
+--------------------------------------------------------------------------------
+If someone asks, "What technical challenges did you encounter and solve?", 
+here are the top highlights:
+
+1. Dynamic Red Yarn Strings:
+   Instead of drawing static lines in Photoshop, the red strings are drawn 
+   mathematically by code (`app.js`). If screen sizes change, the code recalculates 
+   the exact center of each pushpin and redraws the lines perfectly.
+
+2. Apple HEIC Photo Conversion:
+   Modern iPhones take photos in Apple's proprietary `.HEIC` format, which web 
+   browsers like Chrome and Edge cannot natively display. We converted these 
+   high-resolution HEIC files into optimized web-friendly JPEGs so they display 
+   instantly and smoothly on all devices without breaking.
+
+3. Complete Word-for-Word Accuracy with Zero Omissions:
+   Early versions summarized student submissions to save space. We completely 
+   overhauled the data architecture into a multi-sheet filing system holding 
+   over 113,000 characters of authentic, unedited text, ensuring no student's 
+   words or clinical reflections were lost.
+
+4. Fluid 3D Paper Flip Effect:
+   Instead of a flat slide, we used CSS 3D transforms (`rotateY`) and realistic 
+   spine shadows so the paper bends and turns from the left margin, exactly like 
+   turning a physical sheet of paper bound by a clip.
+
+5. Clean Fixed-Screen Experience:
+   The website prevents unwanted mouse-wheel page scrolling so the detective 
+   board stays stable on screen, while the long essays scroll comfortably inside 
+   the aged paper sheet itself.
+
+--------------------------------------------------------------------------------
+5. QUICK SUMMARY / "ELEVATOR PITCH"
+--------------------------------------------------------------------------------
+"Our website transforms a standard academic nursing portfolio into an interactive 
+detective investigation board called 'MINORITY BLOC'. Built cleanly with HTML, 
+CSS, and vanilla JavaScript without heavy third-party bloat, it features 10 
+connected member case files, interactive 3D page-turning dossiers, over 70 
+evidence photos, and complete word-for-word student submissions. It combines 
+storytelling and healthcare reflection into an unforgettable digital experience."
+================================================================================

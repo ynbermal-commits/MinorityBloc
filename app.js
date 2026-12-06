@@ -7,14 +7,26 @@
    INIT
 ───────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
+  initIntroFolder();
+  initHeaderNavigation();
+  initEvidenceAndTvModal();
   renderCards();
   initModal();
 
   // Prevent scroll wheel from moving the main board viewport
   window.addEventListener('wheel', e => {
+    const tvOverlay = document.getElementById('tv-overlay');
+    if (tvOverlay && !tvOverlay.classList.contains('hidden')) {
+      e.preventDefault();
+      return;
+    }
     const modal = document.getElementById('modal-overlay');
     if (modal && !modal.classList.contains('hidden') && modal.contains(e.target)) {
       return; // allow scroll inside the dossier paper
+    }
+    const sectionOverlay = document.getElementById('section-overlay');
+    if (sectionOverlay && !sectionOverlay.classList.contains('hidden') && sectionOverlay.contains(e.target)) {
+      return; // allow scroll inside About Us / Healthcare Philosophy / Contact
     }
     e.preventDefault();
   }, { passive: false });
@@ -25,6 +37,121 @@ document.addEventListener('DOMContentLoaded', () => {
     resizeTimer = setTimeout(drawStrings, 100);
   });
 });
+
+/* ─────────────────────────────────────────────────────────
+   HEADER NAVIGATION & RELOCATED VIEWS
+───────────────────────────────────────────────────────── */
+function initHeaderNavigation() {
+  const navBtns = document.querySelectorAll('.header-nav-btn');
+  const brandBtn = document.getElementById('header-brand-btn');
+  const overlay = document.getElementById('section-overlay');
+  const closeBtn = document.getElementById('section-close-btn');
+  const footerBtns = document.querySelectorAll('.footer-link-btn');
+
+  const views = {
+    about: document.getElementById('view-about'),
+    philosophy: document.getElementById('view-philosophy'),
+    contact: document.getElementById('view-contact'),
+  };
+
+  function switchView(viewName) {
+    // Update active header nav button
+    navBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+
+    if (viewName === 'board' || !views[viewName]) {
+      overlay.classList.add('hidden');
+      Object.values(views).forEach(v => v && v.classList.add('hidden'));
+      return;
+    }
+
+    // Close member modal if open
+    const modal = document.getElementById('modal-overlay');
+    if (modal && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+
+    // Show selected section view
+    Object.entries(views).forEach(([key, el]) => {
+      if (el) el.classList.toggle('hidden', key !== viewName);
+    });
+    overlay.classList.remove('hidden');
+
+    const dossier = overlay.querySelector('.section-dossier');
+    if (dossier) dossier.scrollTop = 0;
+  }
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  footerBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.footerView));
+  });
+
+  if (brandBtn) brandBtn.addEventListener('click', () => switchView('board'));
+  if (closeBtn) closeBtn.addEventListener('click', () => switchView('board'));
+
+  if (overlay) {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) switchView('board');
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    const tvOverlay = document.getElementById('tv-overlay');
+    if (tvOverlay && !tvOverlay.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeCassetteTvPlayer();
+      return;
+    }
+    const lightbox = document.getElementById('evidence-lightbox');
+    if (lightbox && !lightbox.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeEvidenceLightbox();
+      return;
+    }
+    const modal = document.getElementById('modal-overlay');
+    if (modal && !modal.classList.contains('hidden')) return;
+    if (overlay && !overlay.classList.contains('hidden') && e.key === 'Escape') {
+      switchView('board');
+    }
+  });
+
+  window.switchHeaderView = switchView;
+}
+
+/* ─────────────────────────────────────────────────────────
+   OPENING CASE FOLDER COVER
+───────────────────────────────────────────────────────── */
+function initIntroFolder() {
+  const introScreen = document.getElementById('intro-screen');
+  const enterBtn = document.getElementById('enter-folder-btn');
+  if (!introScreen || !enterBtn) return;
+
+  let hasOpened = false;
+
+  function openCaseFolder() {
+    if (hasOpened) return;
+    hasOpened = true;
+    introScreen.classList.add('is-opening');
+
+    // Wait for the folder cover swing + fade transition, then reveal board cleanly
+    setTimeout(() => {
+      introScreen.classList.add('hidden');
+      drawStrings();
+    }, 850);
+  }
+
+  enterBtn.addEventListener('click', openCaseFolder);
+
+  document.addEventListener('keydown', e => {
+    if (hasOpened || introScreen.classList.contains('hidden')) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openCaseFolder();
+    }
+  });
+}
 
 /* ─────────────────────────────────────────────────────────
    RENDER CARDS
@@ -182,6 +309,11 @@ function initModal() {
   });
 
   document.addEventListener('keydown', e => {
+    const tvOverlay = document.getElementById('tv-overlay');
+    const lightbox = document.getElementById('evidence-lightbox');
+    if ((tvOverlay && !tvOverlay.classList.contains('hidden')) || (lightbox && !lightbox.classList.contains('hidden'))) {
+      return;
+    }
     const modal = document.getElementById('modal-overlay');
     if (modal.classList.contains('hidden')) return;
 
@@ -301,11 +433,11 @@ function buildDossierTabs() {
 
   const totalPages = getTotalPages();
 
-  // Tab 0: Home / Profile
+  // Tab 0: Top Secret (Cover)
   const coverTab = document.createElement('button');
   coverTab.className = 'dossier-tab-btn active';
   coverTab.setAttribute('role', 'tab');
-  coverTab.textContent = '1. Home';
+  coverTab.textContent = '1. Top Secret';
   coverTab.addEventListener('click', () => flipToPage(0));
   tabsContainer.appendChild(coverTab);
 
@@ -360,8 +492,8 @@ function renderCurrentPage() {
   pageTextEl.textContent = `SHEET ${currentPageIndex + 1} OF ${totalPages}`;
 
   if (currentPageIndex === 0) {
-    // ── PAGE 0: Profile & Evidence Overview
-    stampEl.textContent = 'PERSON OF INTEREST';
+    // ── PAGE 0: Top Secret & Evidence Overview
+    stampEl.textContent = 'TOP SECRET';
     stampEl.style.color = 'var(--stamp-red)';
     caseNumEl.textContent = currentMember.caseNum;
     titleEl.textContent = currentMember.name;
@@ -395,14 +527,28 @@ function renderCurrentPage() {
         const a = document.createElement('a');
         a.className = 'dossier-link';
         a.href = link.url;
-        a.textContent = link.label;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'social-icon-wrap';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.innerHTML = getSocialIconSvg(link.label, link.url);
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = link.label;
+
+        a.appendChild(iconSpan);
+        a.appendChild(textSpan);
         linksEl.appendChild(a);
       });
     } else {
       linksBlock.classList.add('hidden');
     }
+
+    // Hide tab attachments on Top Secret cover
+    document.getElementById('modal-evidence-block').classList.add('hidden');
+    document.getElementById('modal-cassette-block').classList.add('hidden');
 
   } else {
     // ── PAGE 1..N: In-depth report sections
@@ -431,6 +577,32 @@ function renderCurrentPage() {
     // Hide overview blocks on detail pages
     skillsBlock.classList.add('hidden');
     linksBlock.classList.add('hidden');
+
+    // Tab Photo Evidence Attachment
+    const evidenceBlock = document.getElementById('modal-evidence-block');
+    const evidenceImg = document.getElementById('modal-evidence-img');
+    const evidenceLabel = document.getElementById('modal-evidence-label');
+    if (page.evidenceImage) {
+      evidenceLabel.textContent = `EVIDENCE EXHIBIT // ${page.title.toUpperCase()}`;
+      evidenceImg.src = page.evidenceImage;
+      evidenceImg.alt = `${currentMember.name} — ${page.title} Evidence`;
+      evidenceBlock.classList.remove('hidden');
+    } else {
+      evidenceBlock.classList.add('hidden');
+      evidenceImg.removeAttribute('src');
+    }
+
+    // Cassette Video Attachment (Hobbies & Talents)
+    const cassetteBlock = document.getElementById('modal-cassette-block');
+    const cassetteCaseTag = document.getElementById('cassette-case-tag');
+    const cassetteLabelName = document.getElementById('cassette-label-name');
+    if (page.cassetteVideo) {
+      cassetteCaseTag.textContent = `${currentMember.caseNum} // VHS-C`;
+      cassetteLabelName.textContent = `${currentMember.name.toUpperCase()} · TALENT REEL`;
+      cassetteBlock.classList.remove('hidden');
+    } else {
+      cassetteBlock.classList.add('hidden');
+    }
   }
 
   // Update tabs highlight
@@ -530,6 +702,40 @@ function closeModal() {
   document.body.style.overflow = '';
 }
 
+function getSocialIconSvg(label = '', url = '') {
+  const lowerLabel = label.toLowerCase();
+  const lowerUrl = url.toLowerCase();
+
+  if (lowerLabel.includes('instagram') || (!lowerLabel.includes('facebook') && lowerUrl.includes('instagram'))) {
+    const gradId = `ig-grad-${Math.random().toString(36).slice(2, 7)}`;
+    return `<svg class="social-icon-svg" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="${gradId}" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f09433"/>
+          <stop offset="25%" stop-color="#e6683c"/>
+          <stop offset="50%" stop-color="#dc2743"/>
+          <stop offset="75%" stop-color="#cc2366"/>
+          <stop offset="100%" stop-color="#bc1888"/>
+        </linearGradient>
+      </defs>
+      <rect width="24" height="24" rx="6" fill="url(#${gradId})"/>
+      <path d="M12 6.86A5.14 5.14 0 1 0 17.14 12 5.14 5.14 0 0 0 12 6.86Zm0 8.48A3.34 3.34 0 1 1 15.34 12 3.34 3.34 0 0 1 12 15.34Zm6.54-8.68a1.2 1.2 0 1 1-1.2-1.2 1.2 1.2 0 0 1 1.2 1.2Z" fill="#fff"/>
+      <path d="M16.75 3H7.25A4.25 4.25 0 0 0 3 7.25v9.5A4.25 4.25 0 0 0 7.25 21h9.5A4.25 4.25 0 0 0 21 16.75v-9.5A4.25 4.25 0 0 0 16.75 3Zm2.45 13.75a2.45 2.45 0 0 1-2.45 2.45h-9.5a2.45 2.45 0 0 1-2.45-2.45v-9.5a2.45 2.45 0 0 1 2.45-2.45h9.5a2.45 2.45 0 0 1 2.45 2.45Z" fill="#fff" opacity="0.92"/>
+    </svg>`;
+  }
+
+  if (lowerLabel.includes('facebook') || lowerUrl.includes('facebook')) {
+    return `<svg class="social-icon-svg" viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+      <path d="M15.12 13.25l.47-3.05h-2.93V8.22c0-.83.41-1.64 1.72-1.64h1.33V3.98s-1.21-.21-2.36-.21c-2.41 0-3.98 1.46-3.98 4.1v2.33H6.7v3.05h2.67V21h3.29v-7.75h2.46Z" fill="#fff"/>
+    </svg>`;
+  }
+
+  return `<svg class="social-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10.59 13.41a1.996 1.996 0 0 0 2.83 0l3.59-3.59a2 2 0 1 0-2.83-2.83l-1.18 1.18M13.41 10.59a1.996 1.996 0 0 0-2.83 0l-3.59 3.59a2 2 0 1 0 2.83 2.83l1.18-1.18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
 function toggleGallery() {
   const gallery = document.getElementById('photo-gallery');
   const btn = document.getElementById('folder-tab');
@@ -539,4 +745,183 @@ function toggleGallery() {
   gallery.classList.toggle('hidden');
   btn.setAttribute('aria-expanded', String(!isOpen));
   label.textContent = isOpen ? 'More Photos' : 'Close Folder';
+}
+
+/* ─────────────────────────────────────────────────────────
+   EVIDENCE LIGHTBOX & CASSETTE CRT TV PLAYER
+───────────────────────────────────────────────────────── */
+let tvLoadTimers = [];
+
+function initEvidenceAndTvModal() {
+  // Lightbox
+  const evTrigger = document.getElementById('evidence-photo-trigger');
+  const lbOverlay = document.getElementById('evidence-lightbox');
+  const lbClose = document.getElementById('lightbox-close-btn');
+
+  if (evTrigger) {
+    evTrigger.addEventListener('click', () => {
+      const page = currentMember && currentMember.pages ? currentMember.pages[currentPageIndex - 1] : null;
+      if (!page || !page.evidenceImage) return;
+      document.getElementById('lightbox-img').src = page.evidenceImage;
+      document.getElementById('lightbox-caption').textContent = `${currentMember.name} — ${page.title}`;
+      lbOverlay.classList.remove('hidden');
+    });
+  }
+  if (lbClose) lbClose.addEventListener('click', closeEvidenceLightbox);
+  if (lbOverlay) {
+    lbOverlay.addEventListener('click', e => {
+      if (e.target === lbOverlay) closeEvidenceLightbox();
+    });
+  }
+
+  // Cassette -> CRT TV Player
+  const cassetteBtn = document.getElementById('cassette-trigger-btn');
+  const tvOverlay = document.getElementById('tv-overlay');
+  const tvCloseBtn = document.getElementById('tv-close-btn');
+  const vcrPlayBtn = document.getElementById('vcr-play-btn');
+  const vcrPauseBtn = document.getElementById('vcr-pause-btn');
+  const vcrEjectBtn = document.getElementById('vcr-eject-btn');
+  const tvVideo = document.getElementById('tv-video');
+  const vfdState = document.getElementById('vcr-vfd-state');
+  const vfdTimer = document.getElementById('vcr-vfd-timer');
+
+  if (cassetteBtn) {
+    cassetteBtn.addEventListener('click', () => {
+      const page = currentMember && currentMember.pages ? currentMember.pages[currentPageIndex - 1] : null;
+      if (!page || !page.cassetteVideo) return;
+      openCassetteTvPlayer(page.cassetteVideo, currentMember);
+    });
+  }
+
+  if (tvCloseBtn) tvCloseBtn.addEventListener('click', closeCassetteTvPlayer);
+  if (vcrEjectBtn) vcrEjectBtn.addEventListener('click', closeCassetteTvPlayer);
+  if (tvOverlay) {
+    tvOverlay.addEventListener('click', e => {
+      if (e.target === tvOverlay) closeCassetteTvPlayer();
+    });
+  }
+
+  if (vcrPlayBtn) {
+    vcrPlayBtn.addEventListener('click', () => {
+      if (tvVideo && tvVideo.src) {
+        tvVideo.play().catch(() => {});
+        vfdState.textContent = '► PLAY';
+      }
+    });
+  }
+
+  if (vcrPauseBtn) {
+    vcrPauseBtn.addEventListener('click', () => {
+      if (tvVideo) {
+        tvVideo.pause();
+        vfdState.textContent = '❚❚ PAUSE';
+      }
+    });
+  }
+
+  if (tvVideo) {
+    tvVideo.addEventListener('timeupdate', () => {
+      const sec = Math.floor(tvVideo.currentTime || 0);
+      const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+      const rem = String(sec % 60).padStart(2, '0');
+      vfdTimer.textContent = `${mins}:${rem}`;
+    });
+    tvVideo.addEventListener('play', () => { vfdState.textContent = '► PLAY'; });
+    tvVideo.addEventListener('pause', () => {
+      if (!tvOverlay.classList.contains('hidden') && tvOverlay.classList.contains('is-playing')) {
+        vfdState.textContent = '❚❚ PAUSE';
+      }
+    });
+    tvVideo.addEventListener('error', () => {
+      document.getElementById('tv-error-msg').classList.remove('hidden');
+      vfdState.textContent = 'ERR';
+    });
+  }
+}
+
+function closeEvidenceLightbox() {
+  const lb = document.getElementById('evidence-lightbox');
+  if (lb) lb.classList.add('hidden');
+}
+
+function openCassetteTvPlayer(videoSrc, member) {
+  const tvOverlay = document.getElementById('tv-overlay');
+  const tvVideo = document.getElementById('tv-video');
+  const errBox = document.getElementById('tv-error-msg');
+  const dlLink = document.getElementById('tv-download-link');
+  const statusMsg = document.getElementById('crt-status-msg');
+  const vfdState = document.getElementById('vcr-vfd-state');
+  const vfdTimer = document.getElementById('vcr-vfd-timer');
+
+  // Clear pending timers
+  tvLoadTimers.forEach(t => clearTimeout(t));
+  tvLoadTimers = [];
+
+  // Set animated cassette labels
+  document.getElementById('anim-cassette-tag').textContent = `${member.caseNum} // VHS-C`;
+  document.getElementById('anim-cassette-title').textContent = `${member.name.toUpperCase()}`;
+
+  // Reset video & UI states
+  errBox.classList.add('hidden');
+  dlLink.href = videoSrc;
+  tvVideo.pause();
+  tvVideo.src = videoSrc;
+  tvVideo.load();
+
+  vfdState.textContent = 'LOAD';
+  vfdTimer.textContent = '00:00';
+  statusMsg.textContent = 'INSERTING CASSETTE...';
+
+  tvOverlay.classList.remove('hidden', 'is-door-open', 'is-inserting', 'is-flash', 'is-playing');
+
+  // Phase 1: Open VCR slot flap & slide cassette in
+  tvLoadTimers.push(setTimeout(() => {
+    tvOverlay.classList.add('is-door-open', 'is-inserting');
+  }, 100));
+
+  // Phase 2: Flap closes, VCR reads tape
+  tvLoadTimers.push(setTimeout(() => {
+    tvOverlay.classList.remove('is-door-open');
+    statusMsg.textContent = 'READING TAPE...';
+    vfdState.textContent = 'READ';
+  }, 680));
+
+  // Phase 3: CRT Power-on beam flash & playback start
+  tvLoadTimers.push(setTimeout(() => {
+    tvOverlay.classList.add('is-flash', 'is-playing');
+    vfdState.textContent = '► PLAY';
+    tvVideo.play().catch(() => {
+      // If autoplay with audio is blocked by browser policy, show controls ready to click play
+      vfdState.textContent = 'READY';
+    });
+  }, 960));
+}
+
+function closeCassetteTvPlayer() {
+  const tvOverlay = document.getElementById('tv-overlay');
+  const tvVideo = document.getElementById('tv-video');
+  const vfdState = document.getElementById('vcr-vfd-state');
+  const statusMsg = document.getElementById('crt-status-msg');
+  if (!tvOverlay || tvOverlay.classList.contains('hidden')) return;
+
+  tvLoadTimers.forEach(t => clearTimeout(t));
+  tvLoadTimers = [];
+
+  tvVideo.pause();
+  vfdState.textContent = 'EJECT';
+  statusMsg.textContent = 'EJECTING CASSETTE...';
+  tvOverlay.classList.remove('is-playing', 'is-flash');
+  tvOverlay.classList.add('is-door-open');
+
+  // Slide cassette back out before hiding
+  setTimeout(() => {
+    tvOverlay.classList.remove('is-inserting');
+  }, 80);
+
+  setTimeout(() => {
+    tvOverlay.classList.add('hidden');
+    tvOverlay.classList.remove('is-door-open');
+    tvVideo.removeAttribute('src');
+    tvVideo.load();
+  }, 560);
 }
