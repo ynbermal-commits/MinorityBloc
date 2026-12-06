@@ -1,4 +1,4 @@
-﻿// ══════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════
 //  data.js — RLE Group member data (Complete & Word-for-Word)
 // ══════════════════════════════════════════════════════════
 
@@ -80,7 +80,10 @@ const MEMBERS = [
     name: "Mark Jonas A. Bañaga",
     role: 'BSN 2nd Year · CSPC',
     skills: ["CSPC Marching Band","Musical Instruments","Cooking \u0026 Culinary","Basketball \u0026 Badminton","Billiards"],
-    links: [],
+    links: [
+      { label: "Facebook", url: "https://www.facebook.com/share/1HyoBTjQaG/" },
+      { label: "Instagram", url: "https://www.instagram.com/jonasssss0?cnvx=cnNodWl1ZjdjeGVu" }
+    ],
     mainPhoto: 'assets/members/02/main.jpg',
     gallery: ["assets/members/02/photo1.jpg","assets/members/02/photo2.jpg","assets/members/02/photo3.jpg","assets/members/02/photo4.jpg","assets/members/02/photo5.jpg","assets/members/02/photo6.jpg","assets/members/02/photo7.jpg"],
     bgGrad: ["#1e3a4c","#2e5870"],
